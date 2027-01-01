@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Play Brinebell</title>
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <canvas aria-label="Brinebell first-person swimming game"></canvas>
+  <audio id="music" src="tides.mp3" loop preload="none"></audio>
+  <div id="hud" hidden>
+    <section id="realm"><strong id="place"></strong><div id="mass"></div><progress max="25" id="growth"></progress><div id="chain"></div></section>
+    <div id="tools"><button id="journal"></button><button id="pause" aria-label="Pause">II</button></div>
+    <div id="cross"></div>
+    <section id="target"><strong id="name"></strong><progress id="hp"></progress><div id="hint"></div></section>
+    <strong id="marker"></strong>
+    <strong id="toast"></strong>
+    <div id="touch">
+      <button id="stick" aria-label="Swim"><i></i></button>
+      <button id="bite">Bite</button><button id="track">Find</button>
+      <button id="up">Rise</button><button id="down">Dive</button>
+    </div>
+    <div id="goal"></div>
+  </div>
+  <main id="menu">
+    <article>
+      <h1>Brinebell</h1>
+      <p id="summary" aria-live="polite">Waking the reef…</p>
+      <div id="book" hidden></div>
+      <button id="start" hidden>Dive in</button>
+      <button id="log" hidden>Log &amp; upgrades</button>
+      <button id="sound" hidden>Sound on</button>
+      <button id="reset" hidden>New dive</button>
+      <a href="../">Game home</a>
+    </article>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

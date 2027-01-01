@@ -1,0 +1,73 @@
+@font-face{font-family:Lilita;src:url(../media/display.ttf)}
+@font-face{font-family:Barlow;src:url(../media/Body.ttf)}
+:root{color:#fff9dd;background:#073653;font:clamp(15px,1.9vmin,23px) Barlow,sans-serif;--mint:#85ffdb;--ink:#082941ef}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+[hidden]{display:none!important}
+body{margin:0;overscroll-behavior:none;overflow:hidden}
+canvas,#hud,main{position:fixed;inset:0;height:100%;width:100%;touch-action:none}
+main{background:linear-gradient(90deg,#05223ad1,transparent 70%),url(../media/cover.webp) center/cover;display:flex;align-items:center;padding:4vw;overflow:auto;touch-action:pan-y}
+main.overlay{background:#051b33a6;justify-content:center}
+article,section,#goal,#toast:not(:empty),#marker{background:var(--ink);border-radius:1.2rem;text-align:center;padding:.75rem 1.2rem}
+article{width:min(26rem,100%);padding:1.7rem;margin-block:auto;box-shadow:0 10px 40px #04182c52}
+h1,strong,button,#goal{font:normal 1.2rem Lilita,sans-serif}
+h1{margin:0;font-size:3.5rem;line-height:1.05;color:#ffda70;text-shadow:0 4px #a34430}
+p{line-height:1.5;white-space:pre-line}
+a{display:block;color:#ace9ff;margin-top:1rem}
+button{padding:.7rem 1.1rem;background:#164e68;color:inherit;border:0;border-radius:2rem;cursor:pointer;margin:.2rem}
+button:hover{background:#267498}
+button:disabled{filter:saturate(.3);opacity:.7;cursor:default}
+#start,#bite,#book button:enabled{color:#052e41;background:var(--mint)}
+#start{display:block;width:100%;margin:1rem auto .6rem;font-size:1.55rem;box-shadow:0 4px #188e92}
+#start:hover,#book button:enabled:hover{background:#ffda70}
+#book{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem}
+#book span{background:#0c3852;padding:.35rem;border-radius:.5rem;font-size:.85rem}
+#book .active{outline:2px solid var(--mint)}
+#book small{display:block;color:#ffce55;font-size:1rem}
+#book div{grid-column:1/-1;font-size:.9rem;line-height:1.4;margin-top:.4rem}
+#book button{font-size:1rem;border-radius:1rem;padding:.5rem;margin:0}
+article:has(#book:not([hidden])){width:min(38rem,100%)}
+#hud{pointer-events:none;text-shadow:0 1px 4px #0525385c}
+#hud>*{position:absolute}
+#realm{top:3%;left:3%;text-align:left;min-width:10rem}
+#tools{right:3%;top:3%}
+#tools button,#touch button{background-color:var(--ink);pointer-events:auto;touch-action:none}
+#cross,#goal,#toast,#target,#marker{left:50%;transform:translate(-50%,-50%)}
+#cross{top:50%;height:19px;width:19px;border:3px solid white;border-radius:50%;box-shadow:0 0 5px #122640,inset 0 0 3px #122640}
+#cross.ready{border-color:#ffdf53;background:#ffea725e}
+#target{top:67%;width:min(15rem,45vw)}
+#toast{top:17%;color:#ffdc63}
+#goal{top:93%;font-size:1rem}
+#marker{font-size:1rem;color:#ffda72;padding:.4rem .8rem}
+progress{display:block;appearance:none;accent-color:var(--mint);width:100%;height:.5rem;border:0;border-radius:.5rem;overflow:hidden;margin:.35rem 0;background:#345978}
+progress::-webkit-progress-bar{background:#345978}
+progress::-webkit-progress-value{background:var(--mint)}
+progress::-moz-progress-bar{background:var(--mint)}
+#chain{color:#ffdc63;font-size:.86rem}
+#touch{display:none;inset:0}
+#touch button{position:absolute;border-radius:50%;width:14vmin;height:14vmin;padding:0;font-size:clamp(13px,4vmin,23px)}
+#touch #stick{left:5%;bottom:10%;width:28vmin;height:28vmin;background:#08294199}
+#stick i{display:block;margin:auto;width:41%;height:41%;background:var(--mint);border-radius:50%}
+#touch #bite{background:#ffcf56;right:5%;bottom:11%;width:20vmin;height:20vmin;font-size:5vmin}
+#track{right:calc(5% + 3vmin);bottom:calc(11% + 21vmin)}
+#up,#down{right:calc(5% + 22vmin);bottom:calc(10% + 15vmin)}
+#down{bottom:10%}
+.touch #touch{display:block}
+.touch #goal{max-width:40vw;font:normal .9rem Barlow}
+@media(max-height:550px),(max-width:600px){
+  :root{font-size:13px}
+  main{padding:1rem;justify-content:center}
+  article{padding:1rem}
+  h1{font-size:2.2rem}
+  #hud section,#goal{padding:.45rem .7rem}
+  #realm{min-width:8rem}
+  #tools button{padding:.6rem .8rem}
+  #toast{top:30%}
+  #goal{width:max-content;max-width:90vw}
+  #target{top:68%;max-width:35vw}
+}
+@media(orientation:portrait){
+  #target{top:62%;max-width:60vw}
+  #goal,.touch #goal{top:95%;max-width:94vw}
+  #toast{top:24%}
+  #touch #stick{width:33vmin;height:33vmin}
+}

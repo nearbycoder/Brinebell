@@ -1,0 +1,13 @@
+/Library/
+/Temp/
+/Logs/
+/Builds/
+/UserSettings/
+/obj/
+*.sln
+*.csproj
+.vs/
+.DS_Store
+*.slnx
+NuGet.config
+global.json

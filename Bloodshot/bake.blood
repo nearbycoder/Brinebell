@@ -1,0 +1,48 @@
+namespace bloodshot
+
+priv fn emit(name: str, m: Mesh3D) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("mesh $name ${m.positions.len()} ${m.indices.len()}\n")?
+    for i in 0..m.positions.len() {
+        let p = m.positions[i]
+        let n = m.normals[i]
+        std.sys.Stdio.write_out("${p.x} ${p.y} ${p.z} ${n.x} ${n.y} ${n.z}\n")?
+    }
+    for i in 0..(m.indices.len()/3) {
+        let k = i*3
+        std.sys.Stdio.write_out("${m.indices[k]} ${m.indices[k+1]} ${m.indices[k+2]}\n")?
+    }
+}
+
+priv fn torus() -> Mesh3D {
+    let path: Vec<Profile3D> = []
+    for i in 0..8 {
+        let a = i.to_f32() * std.f32.TAU / 8.0
+        path.push(profile3d(0.42 + 0.08 * std.f32.cos(a), 0.5 * std.f32.sin(a)))
+    }
+    let first = path[0]
+    path.push(first)
+    Mesh3D.lathe(path, 24)
+}
+
+pub fn main() fails { std.sys.IoError } {
+    provide { std.sys.SystemStdio } {
+        emit("ball", Mesh3D.sphere(0.5, 0))?
+        emit("stone", Mesh3D.icosphere(0.5, 1u32))?
+        emit("box", Mesh3D.slab_segs(v3(1.0, 1.0, 1.0), 0.12, 2))?
+        emit("gem", Mesh3D.octahedron(0.5))?
+        emit("ring", torus())?
+        emit("drum", Mesh3D.lathe([
+            profile3d(0.0,-0.5), profile3d(0.455,-0.5), profile3d(0.5,-0.455),
+            profile3d(0.5,0.455), profile3d(0.455,0.5), profile3d(0.0,0.5)
+        ], 20))?
+        emit("cone", Mesh3D.lathe([
+            profile3d(0.0,-0.5), profile3d(0.48,-0.5), profile3d(0.5,-0.465),
+            profile3d(0.04,0.46), profile3d(0.0,0.5)
+        ], 16))?
+        emit("drop", Mesh3D.lathe([
+            profile3d(0.0,-0.5), profile3d(0.26,-0.45), profile3d(0.445,-0.32),
+            profile3d(0.5,-0.15), profile3d(0.46,0.0), profile3d(0.31,0.18),
+            profile3d(0.12,0.35), profile3d(0.0,0.5)
+        ], 16))?
+    }
+}
