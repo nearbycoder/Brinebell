@@ -8,6 +8,8 @@
   <meta name="description" content="Play Brinebell in your browser. Start with a Citrus Pearl, grow your bite and eat your way from the reef to the moon.">
   <link rel="preload" href="./media/display.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="./brinebell.css">
+  <link rel="stylesheet" href="./motion.css">
+  <script src="./motion.js" defer></script>
   <script src="./brinebell.js" defer></script>
 </head>
 <body>
@@ -26,6 +28,7 @@
 
   <main>
     <section id="top" class="hero" aria-labelledby="title">
+      <canvas class="bubbles" aria-hidden="true"></canvas>
       <img class="cover" src="./media/cover.webp" alt="" width="1536" height="1024" fetchpriority="high">
       <header>
         <a class="brand" href="#top" aria-label="Brinebell home">
@@ -38,6 +41,7 @@
         </a>
         <nav aria-label="Main">
           <a href="#worlds">Worlds</a>
+          <a href="#trailer">Trailer</a>
           <a class="get" href="#downloads">
             <svg class="icon" aria-hidden="true"><use href="#download"/></svg>
             Downloads
@@ -74,24 +78,120 @@
       </svg>
     </section>
 
-    <section id="worlds" class="content" aria-labelledby="worlds-title">
-      <h2 id="worlds-title">From reef to moon</h2>
-      <p>Start with a Citrus Pearl. Grow big enough to swallow a Cloud Plum.
-        Spend pearls on a stronger bite and take on the Bell Moon.</p>
-      <div class="gallery">
-        <a href="./media/reef.jpg" data-preview>
-          <img src="./media/reef.jpg" width="960" height="540" alt="First-person swim through the reef" loading="lazy">
-          <span>Citrus Shoals <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
-        </a>
-        <a href="./media/sky.jpg" data-preview>
-          <img src="./media/sky.jpg" width="960" height="540" alt="A feast among the clouds" loading="lazy">
-          <span>The Hanging Sea <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
-        </a>
-        <a href="./media/moon.jpg" data-preview>
-          <img src="./media/moon.jpg" width="960" height="540" alt="A dive into the stars" loading="lazy">
-          <span>Starwater <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+    <section class="stats content reveal" aria-label="Game at a glance">
+      <div><b data-count="9">9</b><span>dives</span></div>
+      <div><b data-count="171">171</b><span>meals to carve</span></div>
+      <div><b data-count="9">9</b><span>guardians</span></div>
+      <div><b data-count="27">27</b><span>stars to earn</span></div>
+    </section>
+
+    <section id="trailer" class="content reveal" aria-labelledby="trailer-title">
+      <h2 id="trailer-title">Take a bite out of everything</h2>
+      <p>Every bite carves a real hole. Chain three flavors to trigger a feeding frenzy,
+        spend pearls on a stronger jaw, and grow until the scenery looks like a snack.</p>
+      <div class="screen">
+        <video autoplay muted loop playsinline preload="metadata" poster="./media/reef.jpg" src="./media/Brinebell.mp4"></video>
+        <a class="button trailer" href="./media/Brinebell.mp4" data-preview>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8.5 5.5 3.5-5.5 3.5Z" fill="currentColor" stroke-width="1.5"/></svg>
+          Watch with sound
         </a>
       </div>
+    </section>
+
+    <section id="worlds" aria-labelledby="worlds-title">
+      <div class="content reveal">
+        <h2 id="worlds-title">From reef to moon</h2>
+        <p>Three realms, three dives each. Every dive ends with a guardian that hides behind
+          a tide shield until you swim through its ring.</p>
+      </div>
+      <article class="realm realm0" style="--sky:url(./play/Horizon0.webp)">
+        <div class="realm-copy reveal">
+          <small>Realm 1 · Sunlit reef</small>
+          <h3>Citrus Shoals</h3>
+          <p>Warm shallows full of Citrus Pearls, Berry Clams and Sun Urchins. Learn to bite, chain flavors and outgrow the reef.</p>
+        </div>
+        <div class="dives reveal">
+          <a class="dive-card" href="./media/dive0.jpg" data-preview style="--i:0">
+            <img src="./media/dive0.jpg" width="960" height="540" alt="Mango Puff, guardian of Citrus Shoals">
+            <span><b>Dive 1</b> Citrus Shoals<small>Guardian: Mango Puff</small></span>
+          </a>
+          <a class="dive-card" href="./media/dive1.jpg" data-preview style="--i:1">
+            <img src="./media/dive1.jpg" width="960" height="540" alt="Macaron Crab, guardian of Kelp Switchbacks">
+            <span><b>Dive 2</b> Kelp Switchbacks<small>Guardian: Macaron Crab</small></span>
+          </a>
+          <a class="dive-card" href="./media/dive2.jpg" data-preview style="--i:2">
+            <img src="./media/dive2.jpg" width="960" height="540" alt="Conch Cake, guardian of Honeycomb Reef">
+            <span><b>Dive 3</b> Honeycomb Reef<small>Guardian: Conch Cake</small></span>
+          </a>
+        </div>
+      </article>
+      <article class="realm realm1" style="--sky:url(./play/Horizon1.webp)">
+        <div class="realm-copy reveal">
+          <small>Realm 2 · Sunset sky</small>
+          <h3>The Hanging Sea</h3>
+          <p>An ocean that floats above the clouds. Ride jetstreams between drifting meals while the light turns gold.</p>
+        </div>
+        <div class="dives reveal">
+          <a class="dive-card" href="./media/dive3.jpg" data-preview style="--i:0">
+            <img src="./media/dive3.jpg" width="960" height="540" alt="Cocoa Zeppelin, guardian of The Hanging Sea">
+            <span><b>Dive 4</b> The Hanging Sea<small>Guardian: Cocoa Zeppelin</small></span>
+          </a>
+          <a class="dive-card" href="./media/dive4.jpg" data-preview style="--i:1">
+            <img src="./media/dive4.jpg" width="960" height="540" alt="Honey Wyvern, guardian of Sugar Jetstream">
+            <span><b>Dive 5</b> Sugar Jetstream<small>Guardian: Honey Wyvern</small></span>
+          </a>
+          <a class="dive-card" href="./media/dive5.jpg" data-preview style="--i:2">
+            <img src="./media/dive5.jpg" width="960" height="540" alt="Bell Palace, guardian of Sunset Spires">
+            <span><b>Dive 6</b> Sunset Spires<small>Guardian: Bell Palace</small></span>
+          </a>
+        </div>
+      </article>
+      <article class="realm realm2" style="--sky:url(./play/Horizon2.webp)">
+        <div class="realm-copy reveal">
+          <small>Realm 3 · Open cosmos</small>
+          <h3>Starwater</h3>
+          <p>Swim between asteroids and planet rings. Gravity bends your path, and the Bell Moon is waiting at the end.</p>
+        </div>
+        <div class="dives reveal">
+          <a class="dive-card" href="./media/dive6.jpg" data-preview style="--i:0">
+            <img src="./media/dive6.jpg" width="960" height="540" alt="Prism Ray, guardian of Starwater">
+            <span><b>Dive 7</b> Starwater<small>Guardian: Prism Ray</small></span>
+          </a>
+          <a class="dive-card" href="./media/dive7.jpg" data-preview style="--i:1">
+            <img src="./media/dive7.jpg" width="960" height="540" alt="Eclipse Engine, guardian of Gravity Garden">
+            <span><b>Dive 8</b> Gravity Garden<small>Guardian: Eclipse Engine</small></span>
+          </a>
+          <a class="dive-card" href="./media/dive8.jpg" data-preview style="--i:2">
+            <img src="./media/dive8.jpg" width="960" height="540" alt="Bell Moon, guardian of Lunar Crown">
+            <span><b>Dive 9</b> Lunar Crown<small>Guardian: Bell Moon</small></span>
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <section class="content features" aria-labelledby="features-title">
+      <h2 id="features-title" class="reveal">Built to be eaten</h2>
+      <ul>
+        <li class="reveal"><b>Carve, don't click</b>Bites leave cavities exactly where you aim. Shells crack, crumbs scatter, and big meals shrink as you chew.</li>
+        <li class="reveal"><b>Flavor chains</b>Eat three different flavors in a row to start a frenzy that doubles your bite.</li>
+        <li class="reveal"><b>Guardian duels</b>Nine guardians with shield phases. Break the tide ring, then strike while the shield is down.</li>
+        <li class="reveal"><b>Six levels of growth</b>Spend pearls on jaw, fins and appetite. Upgrades last all the way to the final dive.</li>
+        <li class="reveal"><b>Living oceans</b>Turtles, cloud whales and star moths circle each realm beside schools of fish.</li>
+        <li class="reveal"><b>Play anywhere</b>Keyboard and mouse or touch. Your dive is saved after every meal.</li>
+      </ul>
+    </section>
+
+    <section class="content controls reveal" aria-labelledby="controls-title">
+      <h2 id="controls-title">How to play</h2>
+      <dl>
+        <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Swim</dd></div>
+        <div><dt><kbd>Mouse</kbd></dt><dd>Aim</dd></div>
+        <div><dt><kbd>Left click</kbd></dt><dd>Bite</dd></div>
+        <div><dt><kbd>F</kbd></dt><dd>Find food</dd></div>
+        <div><dt><kbd>Space</kbd><kbd>C</kbd></dt><dd>Rise and dive</dd></div>
+        <div><dt><kbd>Shift</kbd></dt><dd>Sprint</dd></div>
+        <div><dt><kbd>Tab</kbd></dt><dd>Upgrades</dd></div>
+      </dl>
     </section>
 
     <section id="downloads" class="content" aria-labelledby="downloads-title">
@@ -137,6 +237,7 @@
       </a>
     </section>
   </main>
+  <footer>Brinebell is an original game made with Unity 7 and Bloodshot. <a href="https://github.com/nearbycoder/Brinebell">Source on GitHub</a></footer>
 
   <dialog aria-labelledby="media-title">
     <div class="toolbar">

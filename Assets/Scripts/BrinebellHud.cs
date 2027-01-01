@@ -80,7 +80,7 @@ namespace Brinebell
             Text(x,380,425,touchMode ? "Hold BITE to feed. Tap your pearls to upgrade." : "Hold left click to feed. Open your log with Tab.",18,faded);
             string action = run.Finished ? "View your voyage" : hasSave ? "Continue  /  " + run.Place : "Dive in";
             if (Button(x,445,420,action,true)) StartDive();
-            Text(x,516,420,touchMode ? "Push the pad to its edge to sprint" : "Space rises    /    Ctrl dives    /    Shift sprints",17,faded,true);
+            Text(x,516,420,touchMode ? "Push the pad to its edge to sprint" : "Space rises    /    C dives    /    Shift sprints",17,faded,true);
 #if UNITY_STANDALONE && !UNITY_EDITOR
             if (Button(width-148,648,124,"Quit")) Application.Quit();
 #endif

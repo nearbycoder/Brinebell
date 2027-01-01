@@ -1,0 +1,90 @@
+html { scroll-behavior: smooth; }
+body { background: linear-gradient(#042945 0 28%, #3a2a66 52%, #1a1040 76%, #07061c); }
+main, .content, #downloads { background: none; }
+.hero { overflow: hidden; }
+.bubbles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1; mix-blend-mode: soft-light;
+  background: repeating-linear-gradient(105deg, #fff0 0 7%, #ffffff30 9%, #fff0 12%); background-size: 220% 100%;
+  animation: rays 14s linear infinite; }
+@keyframes rays { to { background-position: -220% 0; } }
+h1 span { animation: bob 3.2s ease-in-out infinite; animation-delay: calc(var(--n, 0) * -.28s); translate: 0 0; }
+h1 span:nth-child(1) { --n: 1; }
+h1 span:nth-child(2) { --n: 2; }
+h1 span:nth-child(3) { --n: 3; }
+h1 span:nth-child(4) { --n: 4; }
+h1 span:nth-child(5) { --n: 5; }
+h1 span:nth-child(6) { --n: 6; }
+h1 span:nth-child(7) { --n: 7; }
+h1 span:nth-child(8) { --n: 8; }
+h1 span:nth-child(9) { --n: 9; }
+@keyframes bob { 50% { translate: 0 -.055em; } }
+.play { animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 .7em #ffde6400, 0 .3em 0 #b46a00; } 0%,100% { box-shadow: 0 0 0 0 #ffde6488, 0 .3em 0 #b46a00; } }
+.dive { animation: nudge 1.6s ease-in-out infinite; }
+@keyframes nudge { 50% { translate: 0 .5rem; } }
+.wave path:first-child { animation: swell 7s ease-in-out infinite alternate; }
+@keyframes swell { to { transform: translateX(-4%) scaleY(1.25); transform-origin: bottom; } }
+
+.reveal { opacity: 0; translate: 0 2.5rem; transition: opacity .8s ease, translate .8s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i, 0) * .12s); }
+.reveal.seen { opacity: 1; translate: 0 0; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; padding-block: 3rem 1rem; text-align: center; }
+.stats b { display: block; font: 400 clamp(2.6rem, 6vw, 5rem)/1 var(--display); color: #ffde64; text-shadow: 0 .06em 0 #b46a00; }
+.stats span { color: #bdefff; text-transform: uppercase; letter-spacing: .12em; font-size: .85rem; }
+
+.screen { position: relative; max-width: 62rem; margin: 2.5rem auto 0; border-radius: 1.6rem; overflow: hidden;
+  border: .35rem solid #84ffe2; box-shadow: 0 0 0 .35rem #052e4b, 0 2rem 5rem #000a, 0 0 6rem #59fff844; rotate: -1deg; }
+.screen video { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.screen .button { position: absolute; right: 1rem; bottom: 1rem; }
+
+#worlds { padding-top: 2rem; }
+.realm { position: relative; display: grid; gap: 2rem; padding: clamp(4rem, 9vw, 8rem) max(1.25rem, calc(50vw - 36rem)); isolation: isolate; }
+.realm::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--sky) center/cover; opacity: .6;
+  mask-image: linear-gradient(#0000, #000 18% 82%, #0000); -webkit-mask-image: linear-gradient(#0000, #000 18% 82%, #0000); }
+.realm-copy { max-width: 34rem; }
+.realm1 .realm-copy { margin-left: auto; text-align: right; }
+.realm2 .realm-copy { margin-inline: auto; text-align: center; }
+.realm small { color: #84ffe2; text-transform: uppercase; letter-spacing: .14em; font-weight: 700; }
+.realm1 small { color: #ffd08a; } .realm2 small { color: #d9b8ff; }
+.realm h3 { margin: .2em 0; font: 400 clamp(2.4rem, 6vw, 4.5rem)/1 var(--display); color: #fff8dc; text-shadow: 0 .06em 0 #052e4b; }
+.realm p { margin: 0; color: #e8fbff; font-size: 1.15rem; line-height: 1.5; text-shadow: 0 1px 8px #000a; }
+.dives { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.dive-card { position: relative; display: block; border-radius: 1.2rem; overflow: hidden; color: #fff; text-decoration: none;
+  border: .25rem solid #ffffffcc; box-shadow: 0 1.2rem 2.5rem #0008; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+  animation: float 6s ease-in-out infinite; animation-delay: calc(var(--i) * -2s); }
+@keyframes float { 50% { translate: 0 -.6rem; } }
+.dive-card:is(:hover, :focus-visible) { transform: scale(1.06) rotate(-1.5deg); box-shadow: 0 2rem 4rem #000b, 0 0 3rem #84ffe266; z-index: 1; }
+.dive-card img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; transition: scale .6s; }
+.dive-card:hover img { scale: 1.12; }
+.dive-card span { position: absolute; inset: auto 0 0; padding: 2.2rem .9rem .7rem; background: linear-gradient(#0000, #021526e6);
+  font: 400 1.25rem/1.15 var(--display); }
+.dive-card b { display: block; font: 700 .72rem Barlow, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #ffde64; }
+.dive-card small { display: block; font: 500 .85rem Barlow, sans-serif; letter-spacing: 0; text-transform: none; color: #cfefff; }
+
+.features ul { list-style: none; padding: 0; margin: 2.5rem auto 0; max-width: 68rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; text-align: left; }
+.features li { padding: 1.5rem; border-radius: 1.2rem; background: #ffffff12; border: 1px solid #bdffff33; color: #d9f6ff; line-height: 1.5;
+  backdrop-filter: blur(6px); transition: opacity .8s, translate .8s cubic-bezier(.2,.8,.2,1), background .3s, border-color .3s; }
+.features li:hover { background: #ffffff22; border-color: #84ffe2; }
+.features li:nth-child(3n+2) { --i: 1; } .features li:nth-child(3n) { --i: 2; }
+.features b { display: block; margin-bottom: .35em; font: 400 1.45rem var(--display); color: #ffde64; }
+
+.controls dl { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2rem; margin: 2rem 0 0; }
+.controls dl div { display: grid; gap: .5rem; justify-items: center; }
+.controls dt { display: flex; gap: .3rem; }
+.controls dd { margin: 0; color: #bdefff; }
+kbd { padding: .45em .7em; border-radius: .5em; background: #fff8dc; color: #052e4b; font: 700 .95rem Barlow, sans-serif; box-shadow: 0 .22em 0 #b9a76a; }
+
+footer { padding: 3rem 1.25rem 4rem; text-align: center; color: #a9b8e8; }
+footer a { color: #84ffe2; }
+
+@media (max-width: 800px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .dives, .features ul { grid-template-columns: 1fr; }
+  .realm::before { background-attachment: scroll; }
+  .realm1 .realm-copy, .realm2 .realm-copy { text-align: left; margin-inline: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; translate: 0 0; }
+  html { scroll-behavior: auto; }
+}
