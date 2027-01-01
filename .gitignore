@@ -11,3 +11,4 @@
 *.slnx
 NuGet.config
 global.json
+/Data/
